@@ -16,8 +16,8 @@ func take_damage() -> void:
 	if is_dead:
 		return
 	is_dead = true
-	collision_shape_2d.disabled = true
-	collision_shape_2d_detec_area.disabled = true
+	collision_shape_2d.set_deferred("disabled", true)
+	collision_shape_2d_detec_area.set_deferred("disabled", true)
 	#sfx_explosion.play()
 	animated_sprite_2d.play("die")
 

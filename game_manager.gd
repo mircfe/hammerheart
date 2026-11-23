@@ -5,7 +5,7 @@ signal hearts_changed(value : int)
 signal open_chest(value: bool)
 signal environment_changed
 
-var current_level = 1
+#var current_level = 1
 # This variable contains the max number of gems at the current level
 var total_gems = 0
 var current_gems = 0
@@ -13,27 +13,34 @@ var total_hearts = 3
 var is_chest_open = false
 var key = false
 
-# This function set the value of level's variables as total gems available
-func set_environment_level(level:int) -> void:
-	match level:
-		1:
-			total_gems = 5
+# This variable contains the current level_data values
+var current_level_data: LevelData
+
+#This function load data level from LevelData
+func load_level(level_data:LevelData) -> void:
+	current_level_data = level_data
+	total_gems = level_data.total_gems
 	current_gems = 0
+	key = false
+	is_chest_open = false
 	environment_changed.emit()
 	
-func next_level() ->void:
-	current_level+=1
+	
+#func next_level() ->void:
+#	current_level+=1
 	
 func reset_all() -> void:
-	total_hearts = 3
-	current_gems = 0
+	reset_gems()
+	reset_hearts()
 	is_chest_open = false
 	key = false
+	
 	
 func add_gem() -> void:
 	current_gems+=1
 	gems_changed.emit(current_gems)
 	if current_gems == total_gems:
+		is_chest_open = true
 		open_chest.emit(true)
 		
 
@@ -51,9 +58,11 @@ func get_hearts() -> int:
 
 func reset_gems() -> void:
 	current_gems = 0
+	gems_changed.emit(current_gems)
 
 func reset_hearts() -> void:
 	total_hearts = 3
+	hearts_changed.emit(total_hearts)
 	
 func have_key() ->bool:
 	return key

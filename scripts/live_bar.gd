@@ -8,6 +8,7 @@ extends CanvasLayer
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	set_health(GameManager.get_hearts())
 	GameManager.hearts_changed.connect(_on_hearts_changed)
 
 func _on_hearts_changed(value: int) -> void:

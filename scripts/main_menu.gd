@@ -12,6 +12,7 @@ func _process(delta: float) -> void:
 
 
 func _on_button_start_pressed() -> void:
+	GameManager.reset_all()
 	get_tree().change_scene_to_file("res://scenes/intro_story.tscn")
 	#get_tree().change_scene_to_file("res://scenes/level_2.tscn")
 

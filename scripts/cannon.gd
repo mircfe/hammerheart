@@ -31,7 +31,7 @@ func cannon_hit() -> void:
 	shoot_timer.stop()
 	sfx.stop()
 	is_hit = true
-	collision_shape_2d.disabled = true
+	collision_shape_2d.set_deferred("disabled", true)
 	sfx_explosion.play()
 	cannon_sprite_animation.play("explosion")
 	

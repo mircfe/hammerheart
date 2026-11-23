@@ -1,7 +1,9 @@
-[gd_scene load_steps=17 format=4 uid="uid://vgakv2k6nlf3"]
+[gd_scene load_steps=23 format=4 uid="uid://vgakv2k6nlf3"]
 
+[ext_resource type="Script" uid="uid://dcmdathwbaqiu" path="res://scenes/level_2.gd" id="1_172wr"]
 [ext_resource type="PackedScene" uid="uid://6n7ycdnr01j8" path="res://scenes/live_bar.tscn" id="1_eqxsl"]
 [ext_resource type="PackedScene" uid="uid://c3mtvagdrob5y" path="res://scenes/gems_counter.tscn" id="2_b4j7a"]
+[ext_resource type="Resource" uid="uid://d4jtl7jh7j3dv" path="res://data/levels/level_2.tres" id="2_g2hoc"]
 [ext_resource type="PackedScene" uid="uid://8pckteq1yysg" path="res://scenes/game_over_panel.tscn" id="3_wo48x"]
 [ext_resource type="PackedScene" uid="uid://i2hhvgjgvjcg" path="res://scenes/next_level_panel.tscn" id="4_y0kc7"]
 [ext_resource type="Texture2D" uid="uid://j4g6vis5xrhj" path="res://assets/14-TileSets/Terrain (32x32).png" id="5_b4j7a"]
@@ -11,6 +13,9 @@
 [ext_resource type="PackedScene" uid="uid://dx037aanmyl7w" path="res://scenes/diamond.tscn" id="9_6cvei"]
 [ext_resource type="PackedScene" uid="uid://cb871h26hyma4" path="res://scenes/cannon.tscn" id="10_que50"]
 [ext_resource type="PackedScene" uid="uid://bjxgoy0vs862v" path="res://scenes/enemy_pig.tscn" id="11_hey2k"]
+[ext_resource type="PackedScene" uid="uid://bdo2k8sikt03f" path="res://scenes/chest.tscn" id="14_igmy8"]
+[ext_resource type="PackedScene" uid="uid://c7omi5ht4wfec" path="res://scenes/door_exit.tscn" id="15_wdtqu"]
+[ext_resource type="PackedScene" uid="uid://qksjlvgn7at6" path="res://scenes/key.tscn" id="16_7qsfm"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_b4j7a"]
 texture = ExtResource("5_b4j7a")
@@ -702,7 +707,12 @@ texture = ExtResource("6_y0kc7")
 [sub_resource type="TileSet" id="TileSet_hey2k"]
 sources/0 = SubResource("TileSetAtlasSource_que50")
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_igmy8"]
+size = Vector2(10, 498)
+
 [node name="Level2" type="Node2D"]
+script = ExtResource("1_172wr")
+level_data = ExtResource("2_g2hoc")
 
 [node name="UI" type="CanvasLayer" parent="."]
 
@@ -772,3 +782,22 @@ position = Vector2(493, 278)
 
 [node name="EnemyPig" parent="Pigs" instance=ExtResource("11_hey2k")]
 position = Vector2(618, 399)
+
+[node name="Chest" parent="." instance=ExtResource("14_igmy8")]
+position = Vector2(123, 321)
+
+[node name="DoorExit" parent="." instance=ExtResource("15_wdtqu")]
+position = Vector2(361, 436)
+
+[node name="Key" parent="." instance=ExtResource("16_7qsfm")]
+position = Vector2(122, 290)
+
+[node name="WallLeftRight" type="StaticBody2D" parent="."]
+
+[node name="CollisionShape2DLeft" type="CollisionShape2D" parent="WallLeftRight"]
+position = Vector2(-5, 239)
+shape = SubResource("RectangleShape2D_igmy8")
+
+[node name="CollisionShape2DRight" type="CollisionShape2D" parent="WallLeftRight"]
+position = Vector2(655, 241)
+shape = SubResource("RectangleShape2D_igmy8")
