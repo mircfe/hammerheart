@@ -13,6 +13,8 @@ const JUMP_VELOCITY := -400.0
 var is_attacking := false
 var hitbox_offset_left:= Vector2(-35,4)
 var hitbox_offset_right:= Vector2(25,4)
+#Indica se dopo un colpo subito il player è invulnerabile
+var is_invulnerable:= false
 
 var is_died := false
 var exit_door := false
@@ -30,11 +32,32 @@ func _ready() -> void:
 func die() -> void:
 	is_died = true
 	sfx_game_over.play()
-	hitbox.monitorable = false
+	hitbox.set_deferred("monitorable", false)
 	set_physics_process(false)  # ← Ferma fisica MA collisioni attive!
 	animated_sprite_2d.play("dead")        # ← Sblocca animazione!
 	player_died.emit()                     # ← Notifica GameManager
-	
+
+#Centralizzo in questa funzione il danno subito dal player
+func take_damage() -> void:
+	if is_died or is_invulnerable:
+		return
+	GameManager.remove_hearts()
+	if GameManager.get_hearts()<=0:
+		die()
+	else:
+		is_invulnerable = true
+		$InvulnerabilityTimer.start()
+		start_blink()
+
+#Gestisce il blink dell'invulnerabilità del player dopo un colpo
+func start_blink() -> void:
+	var fase := 0.1
+	var loops := int($InvulnerabilityTimer.wait_time / (fase * 2))
+	var tween := create_tween()
+	tween.set_loops(loops)
+	tween.tween_property(animated_sprite_2d, "modulate:a", 0.3, fase)
+	tween.tween_property(animated_sprite_2d, "modulate:a", 1.0, fase)
+		
 func _physics_process(delta: float) -> void:
 	if not can_move:
 		return
@@ -123,3 +146,7 @@ func _on_hitbox_area_entered(area: Area2D) -> void:
 
 func _on_sfx_game_over_finished() -> void:
 	get_tree().paused = true
+
+
+func _on_invulnerability_timer_timeout() -> void:
+	is_invulnerable = false

@@ -75,7 +75,7 @@ func get_key() -> void:
 func start_game_over_sequence() -> void:
 	#Quando avviamo la sequenza di game over perchè il player è morto disabilitiamo il PROCESS MODE dei cannoni come prima cosa
 	for c in get_tree().get_nodes_in_group("Cannons"):
-		c.process_mode = Node.PROCESS_MODE_DISABLED
+		c.set_deferred("process_mode", Node.PROCESS_MODE_DISABLED)
 		
 	# 2) Aspetta animazione morte (2 secondi circa)
 	await get_tree().create_timer(2.0).timeout

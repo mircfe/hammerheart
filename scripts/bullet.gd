@@ -4,10 +4,7 @@ extends Area2D
 
 var bullet_speed = 100.0
 var direction = Vector2.LEFT
-# Indica se il player è stato colpito
-var hit_player = false
-# Riferimento al player per distruggerlo se colpito
-var ref_player
+
 # Indica se il bullet è stato colpito o ha colliso con qualcosa
 var is_hit = false
 
@@ -42,19 +39,11 @@ func _on_body_entered(body: Node2D) -> void:
 	bullet_hit()
 	if body.name == "Player":
 		print("Collisione bullet <-> player")
-		hit_player = true
-		ref_player = body
+		body.take_damage()
 	else:
 		print("Collisione bullet <-> altro")
 		
 
 
 func _on_sfx_finished() -> void:
-	if hit_player:
-		hit_player = false
-		GameManager.remove_hearts()
-		if GameManager.get_hearts()<=0:
-			ref_player.die()
-		queue_free()
-	else:
-		queue_free()
+	queue_free()

@@ -47,7 +47,5 @@ func _on_animated_sprite_2d_animation_finished() -> void:
 
 
 func _on_animated_sprite_2d_frame_changed() -> void:
-	if (animated_sprite_2d.animation=="attack" and animated_sprite_2d.frame==2 and player_in_range and not is_dead and player !=null and not player.is_died):
-		GameManager.remove_hearts()
-		if GameManager.get_hearts()<=0:
-			player.die()
+	if (animated_sprite_2d.animation=="attack" and animated_sprite_2d.frame==2 and player_in_range and not is_dead and player !=null):
+		player.take_damage()

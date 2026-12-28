@@ -324,6 +324,11 @@ shape = SubResource("RectangleShape2D_tuyoq")
 stream = ExtResource("7_fjrip")
 bus = &"SFX"
 
+[node name="InvulnerabilityTimer" type="Timer" parent="."]
+wait_time = 2.0
+one_shot = true
+
 [connection signal="area_entered" from="Hitbox" to="." method="_on_hitbox_area_entered"]
 [connection signal="body_entered" from="Hitbox" to="." method="_on_hitbox_body_entered"]
 [connection signal="finished" from="SfxGameOver" to="." method="_on_sfx_game_over_finished"]
+[connection signal="timeout" from="InvulnerabilityTimer" to="." method="_on_invulnerability_timer_timeout"]
